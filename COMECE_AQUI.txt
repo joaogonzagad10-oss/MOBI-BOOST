@@ -1,0 +1,58 @@
+MOBI BOOST — COMO GERAR O APK (PASSO A PASSO)
+
+IMPORTANTE:
+Este ZIP contém o PROJETO-FONTE, não um APK pronto.
+Não renomeie o ZIP para APK: isso não compila o aplicativo.
+
+PASSO 1 — Criar o repositório
+1. Abra https://github.com no navegador e entre na sua conta.
+2. Toque no + e escolha New repository.
+3. Nome: mobi-boost
+4. Marque Public (ou Private, se preferir).
+5. Toque em Create repository.
+
+PASSO 2 — Enviar os arquivos
+1. Na página do repositório, toque em Add file > Upload files.
+2. Extraia este ZIP no celular primeiro.
+3. Envie os arquivos e pastas que estão DENTRO da pasta MobiBoost_v1, mantendo os caminhos:
+   - app/
+   - .github/
+   - build.gradle.kts
+   - settings.gradle.kts
+   - README-PT-BR.md
+   - COME​​CE_AQUI.txt
+4. Se o seletor do celular não permitir enviar pastas, será necessário enviar os arquivos individualmente e criar a estrutura de pastas no GitHub. A pasta .github é importante porque contém o workflow.
+5. No fim da página, toque em Commit changes.
+
+PASSO 3 — Rodar a compilação
+1. Abra a aba Actions do repositório.
+2. Escolha Build MOBI BOOST APK.
+3. Toque em Run workflow > Run workflow.
+4. Espere o trabalho ficar verde (Success).
+
+PASSO 4 — Baixar o APK
+1. Abra a execução concluída.
+2. Desça até Artifacts.
+3. Baixe mobi-boost-debug.
+4. Extraia esse ZIP baixado.
+5. Dentro estará app-debug.apk.
+
+PASSO 5 — Instalar
+1. Toque em app-debug.apk no Moto G06.
+2. Se o Android pedir, permita instalar apps dessa fonte para o navegador/gerenciador de arquivos que você usou.
+3. Instale somente o APK que você mesmo gerou no seu repositório.
+
+SE O WORKFLOW NÃO APARECER:
+- Confira se o arquivo existe exatamente em:
+  .github/workflows/build-apk.yml
+- Confira se o nome do workflow é Build MOBI BOOST APK.
+- Depois abra Actions e atualize a página.
+
+O QUE A V1 FAZ:
+- Mostra RAM disponível e armazenamento livre.
+- Faz diagnóstico automático seguro.
+- Executa benchmark local do próprio app.
+- Registra testes manuais do Minecraft e histórico.
+
+LIMITAÇÕES:
+O benchmark não mede FPS do Minecraft. O Android não permite que um app comum encerre outros apps, aumente RAM, faça overclock ou limpe os dados privados de outro jogo.

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#0b1220">
+<title>MOBI BOOST</title>
+<style>
+:root{--bg:#0b1220;--panel:#121e2e;--panel2:#19283a;--line:#26394d;--text:#f2f7fc;--muted:#9eb0c3;--cyan:#42d7ff;--green:#4de0a2;--orange:#ffbd69}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#0b1220,#101c2b 65%,#0b1220);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:22px 18px 12px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-size:21px;font-weight:900;letter-spacing:1.5px}.brand span{color:var(--cyan)}
+.pill{font-size:11px;color:var(--green);border:1px solid #27684f;padding:5px 9px;border-radius:20px}
+main{padding:8px 16px 34px;max-width:620px;margin:auto}
+.hero{background:radial-gradient(circle at 50% 0%,#173c50,#142235 60%);border:1px solid #24475a;border-radius:22px;padding:22px 18px;text-align:center}
+.eyebrow{font-size:11px;color:var(--cyan);letter-spacing:1.7px;font-weight:800}
+h1{font-size:25px;margin:8px 0 5px}.sub{color:var(--muted);font-size:13px;line-height:1.5}
+button{border:0;cursor:pointer;font:inherit}
+.primary{margin-top:17px;width:100%;padding:16px;border-radius:15px;background:linear-gradient(90deg,#087da6,#13a9c6);color:white;font-weight:900;letter-spacing:.5px;box-shadow:0 8px 22px #087da633}
+.primary:disabled{opacity:.6}.status{margin-top:12px;color:var(--green);font-size:12px;min-height:18px}
+.section-title{font-size:16px;font-weight:800;margin:23px 2px 11px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;min-width:0}
+.card .label{font-size:12px;color:var(--muted)}.value{font-size:20px;font-weight:850;margin-top:5px;overflow-wrap:anywhere}.small{font-size:11px;color:var(--muted);margin-top:4px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:18px}
+.tab{background:var(--panel2);color:var(--muted);padding:11px 4px;border-radius:11px;font-size:12px;font-weight:700}
+.tab.active{background:#12445a;color:var(--cyan);outline:1px solid #23647b}
+.panel{display:none;margin-top:12px}.panel.active{display:block}
+.action{width:100%;padding:13px;border-radius:12px;background:#1c3548;color:var(--text);font-weight:750;margin-top:9px;border:1px solid #2b4b62}
+input,textarea{width:100%;background:#0d1725;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:12px;font:inherit;margin:6px 0 10px}
+textarea{min-height:72px;resize:vertical}
+.note{background:#2a251b;border:1px solid #5b492d;color:#f3d7aa;border-radius:12px;padding:12px;font-size:12px;line-height:1.5;margin-top:13px}
+.history-item{border-top:1px solid var(--line);padding:11px 0;font-size:13px}.muted{color:var(--muted)}.green{color:var(--green)}
+footer{text-align:center;color:#71859a;font-size:10px;padding:18px}
+</style>
+</head>
+<body>
+<header><div class="brand">MOBI <span>BOOST</span></div><div class="pill">VERSÃO 1.0</div></header>
+<main>
+<section class="hero">
+ <div class="eyebrow">PAINEL DE DESEMPENHO</div>
+ <h1>Seu celular, sob controle.</h1>
+ <div class="sub">Diagnóstico seguro e testes comparáveis para entender o desempenho do aparelho.</div>
+ <button class="primary" id="boost" onclick="automaticCheck()">⚡ OTIMIZAR AGORA</button>
+ <div class="status" id="boostStatus">Pronto para analisar</div>
+</section>
+<div class="section-title">Visão geral do dispositivo</div>
+<div class="grid">
+ <div class="card"><div class="label">RAM disponível</div><div class="value" id="ramFree">--</div><div class="small" id="ramTotal">Lendo dados do Android…</div></div>
+ <div class="card"><div class="label">Armazenamento livre</div><div class="value" id="storageFree">--</div><div class="small" id="storageTotal">Lendo dados do Android…</div></div>
+ <div class="card"><div class="label">Dispositivo</div><div class="value" id="device">Android</div><div class="small" id="androidVersion">Versão do sistema</div></div>
+ <div class="card"><div class="label">Estado da memória</div><div class="value" id="memoryState">--</div><div class="small">Indicador informado pelo Android</div></div>
+</div>
+<div class="tabs">
+ <button class="tab active" onclick="showTab('bench',this)">📊 Benchmark</button>
+ <button class="tab" onclick="showTab('mine',this)">⛏ Minecraft</button>
+ <button class="tab" onclick="showTab('hist',this)">🕘 Histórico</button>
+</div>
+<section class="panel active" id="bench">
+ <div class="section-title">Teste de processamento</div>
+ <div class="sub">Executa a mesma tarefa no próprio aplicativo para comparar resultados antes e depois. Não mede FPS do Minecraft.</div>
+ <button class="action" onclick="runBenchmark()">▶ INICIAR BENCHMARK</button>
+ <div class="card" style="margin-top:10px"><div class="label">Último resultado</div><div class="value" id="benchResult">Ainda não testado</div><div class="small" id="benchDetail">Execute o teste para criar uma referência.</div></div>
+ <div class="note">Para comparar corretamente, feche jogos, mantenha a bateria em condições parecidas e faça cada teste duas ou três vezes. O resultado pode variar com temperatura e tarefas em segundo plano.</div>
+</section>
+<section class="panel" id="mine">
+ <div class="section-title">Diagnóstico Minecraft</div>
+ <div class="sub">Use o mesmo mundo e percurso. Cronometre quanto tempo leva para chegar ao local e registre se o jogo fechou.</div>
+ <label class="small">Tempo até chegar à mansão (segundos)</label>
+ <input id="mineTime" type="number" min="0" step="1" placeholder="Ex.: 95">
+ <label class="small">O Minecraft fechou durante o teste?</label>
+ <select id="mineCrash" style="width:100%;background:#0d1725;color:white;padding:12px;border:1px solid #26394d;border-radius:10px;margin:6px 0 10px"><option value="Não">Não</option><option value="Sim">Sim</option></select>
+ <label class="small">Observações (distância, chunks, mundo etc.)</label>
+ <textarea id="mineNotes" placeholder="Ex.: distância de renderização 6 chunks; perto da mansão fechou."></textarea>
+ <button class="action" onclick="saveMinecraft()">SALVAR TESTE DO MINECRAFT</button>
+ <div class="note">O app não consegue ler os FPS nem controlar o Minecraft por conta própria. Este registro ajuda a comparar os mesmos testes sem inventar medições.</div>
+</section>
+<section class="panel" id="hist">
+ <div class="section-title">Histórico de resultados</div>
+ <div id="historyList" class="card"><div class="muted">Nenhum teste salvo ainda.</div></div>
+ <button class="action" onclick="clearHistory()">APAGAR HISTÓRICO</button>
+</section>
+<div class="note"><b>O que o botão automático faz:</b> atualiza o diagnóstico de RAM e armazenamento e informa condições básicas. Ele não encerra outros apps, não altera o processador e não limpa os dados do Minecraft. Isso evita promessas falsas e ações arriscadas.</div>
+</main>
+<footer>MOBI BOOST • Ferramenta de diagnóstico local • Seus registros ficam neste aparelho</footer>
+<script>
+let deviceData=null;
+function fmt(bytes){if(!Number.isFinite(bytes))return "--";let u=["B","KB","MB","GB","TB"],i=0,n=bytes;while(n>=1024&&i<u.length-1){n/=1024;i++}return n.toFixed(i===0?0:1)+" "+u[i]}
+function loadDevice(){
+ try{
+  if(window.MobiAndroid){deviceData=JSON.parse(MobiAndroid.getDeviceInfo());}
+  else {deviceData={status:"browser",model:"Modo navegador",android:"--",ramTotal:0,ramAvailable:0,storageTotal:0,storageFree:0,lowMemory:false};}
+  document.getElementById("device").textContent=deviceData.model||"Android";
+  document.getElementById("androidVersion").textContent="Android "+(deviceData.android||"--");
+  document.getElementById("ramFree").textContent=fmt(deviceData.ramAvailable);
+  document.getElementById("ramTotal").textContent="de "+fmt(deviceData.ramTotal)+" de RAM";
+  document.getElementById("storageFree").textContent=fmt(deviceData.storageFree);
+  document.getElementById("storageTotal").textContent="de "+fmt(deviceData.storageTotal)+" de armazenamento";
+  document.getElementById("memoryState").textContent=deviceData.lowMemory?"Pressão alta":"Normal";
+  document.getElementById("memoryState").style.color=deviceData.lowMemory?"#ffbd69":"#4de0a2";
+ }catch(e){document.getElementById("boostStatus").textContent="Não foi possível ler alguns dados do Android."}
+}
+function automaticCheck(){
+ const b=document.getElementById("boost");b.disabled=true;
+ document.getElementById("boostStatus").textContent="Analisando informações do aparelho…";
+ loadDevice();
+ setTimeout(()=>{b.disabled=false;document.getElementById("boostStatus").textContent="Diagnóstico concluído • nenhuma configuração arriscada foi alterada.";save("Diagnóstico automático",`RAM livre: ${fmt(deviceData?.ramAvailable||0)}; armazenamento livre: ${fmt(deviceData?.storageFree||0)}`)},350);
+}
+function showTab(id,btn){document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));document.getElementById(id).classList.add("active");btn.classList.add("active");if(id==="hist")renderHistory()}
+function save(title,detail){let a=JSON.parse(localStorage.getItem("mb_history")||"[]");a.unshift({title,detail,date:new Date().toLocaleString("pt-BR")});localStorage.setItem("mb_history",JSON.stringify(a.slice(0,40)));renderHistory()}
+function renderHistory(){let a=JSON.parse(localStorage.getItem("mb_history")||"[]");document.getElementById("historyList").innerHTML=a.length?a.map(x=>`<div class="history-item"><b>${esc(x.title)}</b><div class="muted">${esc(x.date)}</div><div>${esc(x.detail)}</div></div>`).join(""):'<div class="muted">Nenhum teste salvo ainda.</div>'}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function clearHistory(){if(confirm("Apagar todos os registros deste aparelho?")){localStorage.removeItem("mb_history");renderHistory()}}
+function runBenchmark(){
+ const out=document.getElementById("benchResult"),detail=document.getElementById("benchDetail");out.textContent="Executando…";
+ setTimeout(()=>{
+  const start=performance.now();let x=0;const duration=1200;
+  while(performance.now()-start<duration){for(let i=1;i<1500;i++)x+=(Math.sqrt(i)*Math.sin(i));}
+  const elapsed=performance.now()-start;const score=Math.round(1200000/elapsed);
+  out.textContent=score.toLocaleString("pt-BR")+" pontos";
+  detail.textContent="Teste local concluído em "+(elapsed/1000).toFixed(2)+" s • compare com o mesmo teste em outra sessão.";
+  save("Benchmark local",score+" pontos; "+(elapsed/1000).toFixed(2)+" s");
+ },80);
+}
+function saveMinecraft(){
+ const t=document.getElementById("mineTime").value,crash=document.getElementById("mineCrash").value,n=document.getElementById("mineNotes").value.trim();
+ if(!t&&!n){alert("Informe o tempo ou uma observação do teste.");return}
+ save("Teste Minecraft",`Tempo: ${t?t+" s":"não informado"}; fechou: ${crash}; observações: ${n||"nenhuma"}`);
+ alert("Teste salvo no histórico!");
+}
+loadDevice();renderHistory();
+</script>
+</body></html>
